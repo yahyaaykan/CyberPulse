@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberPulse | NER & Threat Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 4L6 9V16C6 22.0914 10.2541 27.5936 16 29C21.7459 27.5936 26 22.0914 26 16V9L16 4Z" stroke="#00f2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 12V20" stroke="#7000ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 16H20" stroke="#7000ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>CyberPulse</h1>
+            </div>
+            <div class="badge">Yahya AYKAN</div>
+        </header>
+
+        <div class="main-grid">
+            <!-- Left Panel: Input -->
+            <div class="card">
+                <div class="card-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
+                    Intelligence Girişi
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Analiz için siber güvenlik loglarını, haber makalelerini veya teknik raporları aşağıya yapıştırın.</p>
+                <textarea id="inputText" placeholder="Siber güvenlik verilerini girin..."></textarea>
+                <button class="analyze-btn" id="analyzeBtn">ANALİZİ BAŞLAT</button>
+            </div>
+
+            <!-- Right Panel: Results -->
+            <div class="results-container">
+                <!-- Top Section: Score & Level -->
+                <div class="card animate" id="resultCard" style="display: none;">
+                    <div class="risk-display">
+                        <div class="risk-meter" id="riskMeter">
+                            <div class="risk-value" id="riskScore">0.0</div>
+                            <div class="risk-level" id="riskLevel">GÜVENLİ</div>
+                        </div>
+                        <div style="flex: 1;">
+                            <h2 style="margin-bottom: 8px;">Tehdit Değerlendirmesi</h2>
+                            <p id="summaryText" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Section: Entities -->
+                <div class="card animate" id="entityCard" style="display: none; animation-delay: 0.1s;">
+                    <div class="card-title">Ayıklanan Varlıklar</div>
+                    <div class="entities-list" id="entitiesList">
+                        <!-- Entities will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Bottom Section: Actions -->
+                <div class="card animate" id="actionCard" style="display: none; animation-delay: 0.2s;">
+                    <div class="card-title">Önerilen Çözüm Adımları</div>
+                    <ul class="steps-list" id="stepsList">
+                        <!-- Steps will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

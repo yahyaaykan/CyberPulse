@@ -1,0 +1,72 @@
+﻿Güvenlik Uyarısı: Şüpheli Etkinlik Tespit Edildi
+Tarih: 2026-04-14
+Kaynak: 172.16.0.10 adresi port: 8080 üzerinden sunucumuza sızmaya çalışıyor.
+Sistemlerimizde WannaCry fidye yazılımı (ransomware) izleri tespit edildi.
+Bu saldırı, CVE-2017-0144 zafiyetini kullanan bir ağ yayılımı gibi görünüyor.
+Ayrıca, dış IP adreslerinden gelen yoğun trafik bir DDoS saldırısı başlangıcına işaret ediyor.
+Oltalama (phishing) e-postaları yoluyla personelin kimlik bilgileri ele geçirilmiş olabilir.
+Kaba kuvvet (brute force) saldırılarını engellemek için sistem girişleri geçici olarak kısıtlanmıştır.
+
+--- KULLANICI TARAFINDAN EKLENEN SENARYOLAR ---
+
+Ana web portalımız şu an yoğun bir DDoS saldırısı altındadır. Trafik analizi sırasında,
+veritabanımıza yönelik SQL Injection denemeleri yapıldığı ve CVE-2017-0144 numaralı
+zafiyetini sömürmeye çalıştığı görülmüştür. Kaynak olarak belirlenen 10.0.0.5 IP adresi
+güvenlik duvarı üzerinden engellenmiştir. Sistem risk seviyesi şu an itibariyle
+KRİTİK olarak değerlendirilmektedir.
+
+Finans departmanı çalışanlarımıza yönelik geniş çaplı bir Oltalama (Phishing) kampanyası 
+yürütülmektedir. Şüpheli e-postalarda yer alan bağlantıların 77.88.99.10 adresindeki 
+bir zararlı sunucuya yönlendirme yaptığı ve bazı bilgisayar sistemlerinde Emotet 
+zararlı yazılımının aktif hale geldiği saptanmıştır. Veri sızıntısını önlemek için 
+acil durum protokolü başlatılmıştır.
+
+Şirket içi sunucularımızda yapılan derinlemesine analizde, Log4j kütüphanesini hedef alan 
+ve CVE-2021-44228 zafiyetini sömürmeye çalışan trafik akışları gözlemlenmiştir. 
+Saldırganın 192.168.1.102 IP adresinden ağımıza sızdığı ve sistemde WannaCry fidye 
+yazılımına ait dijital ayak izleri bıraktığı tespit edilmiştir. Sistem güvenliğini 
+sağlamak adına 8080 portu üzerinden gelen tüm dış bağlantılar kısıtlanmıştır.
+
+--- SİSTEM TEST SENARYOLARI (KARIŞIK RİSK SEVİYELERİ) ---
+
+SENARYO: Düşük Risk
+Sistem odasındaki ağ anahtarında rutin kontroller yapılmıştır. Herhangi bir anomali 
+saptanmamış olup, sadece sistem yöneticilerinin bildiği bakım portları üzerinden 
+standart veri akışı gözlemlenmiştir. Güvenlik duvarı logları temizdir.
+
+SENARYO: Orta Risk
+Güvenlik duvarımızda, yerel ağdaki bir cihazın (192.168.1.50) dış dünyadaki bilinmeyen 
+bir IP adresine (45.10.20.30) doğru sürekli bağlantı kurmaya çalıştığı saptanmıştır. 
+Bu trafik özellikle 3389 (RDP) portu üzerinden yoğunlaşmaktadır. Bu durum bir 
+kaba kuvvet (Brute Force) saldırısına hazırlık olabilir.
+
+SENARYO: Yüksek Risk
+BT ekibimiz, sunucu altyapımızda kullanılan eski bir SSL kütüphanesinde kritik bir 
+açık tespit etmiştir. CVE-2023-45678 olarak kaydedilen bu zafiyet, saldırganların 
+bellek okumasına izin verebilir. Henüz bir sızıntı tespit edilmemiş olsa da, 
+sistemin savunmasız olduğu doğrulanmıştır.
+
+SENARYO: Kritik Risk
+ŞU AN AKTİF SALDIRI: Ağımızda Emotet zararlı yazılımının yayıldığı saptanmıştır. 
+Saldırganlar CVE-2017-0144 zafiyetini kullanarak sunucular arası yanal hareket 
+etmektedir. Kaynak IP 10.0.0.15 olarak belirlenmiş olup, verilerin dışarı 
+sızdırıldığından şüphelenilmektedir.
+
+--- KABUL EDEN VE ETMEYEN (DOĞRULAMA) SENARYOLARI ---
+
+[KABUL EDEN] Örnek A: Sunucularımızda yapılan taramada CVE-2021-44228 zafiyeti 
+saptandı. Ayrıca dış bir adresten (185.199.108.153) sistemimize doğru sızma 
+girişimleri gözlemleniyor. Saldırganın Pegasus casus yazılımı ile veri sızdırmaya 
+çalıştığından şüpheleniyoruz.
+
+[KABUL EDEN] Örnek B: WannaCry fidye yazılımı (ransomware) ağdaki cihazlarımızı kilitledi. 
+10.0.0.5 numaralı cihazdan yayılan bu saldırı için acil müdahale ekipleri 
+göreve çağırıldı. Veritabanı portu olan 3306 üzerinden sızıntı devam ediyor.
+
+[KABUL ETMEYEN] Örnek C: Bugünkü siber güvenlik toplantısında yeni eğitim materyallerini 
+gözden geçirdik. Çalışanların farkındalığını artırmak için oltalama simülasyonları 
+yapılmasına karar verildi. Çay molasından sonra teknik detayları konuşacağız.
+
+[KABUL ETMEYEN] Örnek D: Siber güvenlikte NER (Named Entity Recognition) sistemlerinin 
+önemi nedir ve bu sistemler nasıl eğitilir? Bana bu konuda bir makale 
+özeti çıkartabilir misin?

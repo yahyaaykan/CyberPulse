@@ -1,0 +1,7 @@
+Security Alert: Suspicious Activity Detected
+Date: 2026-04-14
+Source: 192.168.1.55 is attempting to connect via port: 4444 to our main database.
+Our EDR detected signatures of Emotet malware on workstation WS-09. 
+The attack pattern resembles a Ransomware campaign targeting unpatched systems with CVE-2021-34473 vulnerability.
+We also observed multiple failed login attempts indicative of a Brute Force attack from 10.0.0.5.
+Immediate action is required to prevent a full-scale DDoS on the web portal.
